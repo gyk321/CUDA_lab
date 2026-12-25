@@ -1,0 +1,13 @@
+# Compiled binaries and objects
+build/
+*.o
+*.so
+*.out
+
+# Nsight Compute reports
+reports/
+*.ncu-rep
+
+# Editor and OS metadata
+.DS_Store
+*.swp
