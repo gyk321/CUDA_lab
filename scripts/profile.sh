@@ -30,6 +30,8 @@ if [[ -n "${KNAME}" ]]; then
   METRICS+=",sm__warps_active.avg.pct_of_peak_sustained_active"
   METRICS+=",l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum"
   METRICS+=",smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct"
+  METRICS+=",dram__bytes_read.sum"
+  METRICS+=",dram__bytes_write.sum"
 
   echo "=== 2. NCU Quick Summary (${KNAME}) ==="
   "${NCU_CMD[@]}" --metrics "${METRICS}" \
