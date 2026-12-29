@@ -35,10 +35,7 @@
 
 
 ## 2. SGEMM (M=N=K=4096, cuBLAS = 9.20 TFLOPS)
-| 版本 | 改动点 | 耗时(ms) | TFLOPS | % cuBLAS | Compute SOL | Memory SOL | Occupancy | Long Scoreboard |
-|---|---|---|---|---|---|---|---|---|
-| v0_uncoal | 交换 x/y 非合并 | 781.199 | 0.18 | 2.0% | 11.99% | 2.25% | 65.54% | 3.83% |
-| v0_naive | 1 thread = 1 elem | 120.844 | 1.14 | 12.4% | 91.28% | 16.85% | 66.66% | 11.46% |
-
-
-
+| 版本 | 耗时 (ms) | TFLOPS | % cuBLAS | DRAM 读取 | Compute SOL (`sm__`) | Memory SOL (`dram__`) | Occupancy | Bank Conflict | Long Scoreboard |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **`v0_naive`** | 120.844 | 1.14 | 12.4% | — | 91.28% | 16.85% | 66.66% | 0 | 11.46% |
+| **`v1_smem_tiling`** | **85.712** | **1.60** | **17.3%** | **8.82 GB** | **80.52%** | **21.80%** | 66.66% | **0** | 14.85% |
