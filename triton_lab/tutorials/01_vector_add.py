@@ -3,7 +3,7 @@ import torch
 import triton
 import triton.language as tl
 import os
-os.makedirs("triton_lab/tutorials/plots", exist_ok=True)
+os.makedirs("triton_lab/tutorials/plots/01_vector_add", exist_ok=True)
 
 DEVICE = triton.runtime.driver.active.get_active_torch_device()
 # DEVICE = torch.device(f"cuda:{torch.cuda.current_device()}")
@@ -20,7 +20,7 @@ def add_kernel(x_ptr,y_ptr,output_ptr,n_elements,BLOCK_SIZE:tl.constexpr):
 def add(x:torch.Tensor,y:torch.Tensor):
     output = torch.empty_like(x)
     assert x.device == DEVICE and y.device == DEVICE and output.device == DEVICE, "All tensors must be on the same device"
-    n_elements = x.numel()
+    n_elements = x.numel()      # 获取张量中的元素总数。
     grid = lambda meta: (triton.cdiv(n_elements, meta['BLOCK_SIZE']),)
     add_kernel[grid](x,y,output,n_elements,BLOCK_SIZE=1024)
     return output
@@ -61,4 +61,4 @@ def benchmark(size, provider):
     gbps = lambda ms: 3 * x.numel() * x.element_size() / ms / 1e6
     return gbps(ms), gbps(min_ms), gbps(max_ms)
 
-benchmark.run(print_data=True, show_plots=False,save_path="triton_lab/tutorials/plots")
+benchmark.run(print_data=True, show_plots=False,save_path="triton_lab/tutorials/plots/01_vector_add")
