@@ -11,3 +11,5 @@ reports/
 # Editor and OS metadata
 .DS_Store
 *.swp
+
+triton_lab/tutorials/plots/
